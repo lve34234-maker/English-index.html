@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공부탑 📚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #4fc3f7;
+  --sky-dark: #0288d1;
+  --bg: #f0f8ff;
+  --white: #ffffff;
+  --yellow: #ffd600;
+  --green: #66bb6a;
+  --text: #2c3e50;
+  --text-light: #78909c;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-soft: 0 6px 20px rgba(0,0,0,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nanum Gothic', sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding-bottom: 90px;
+}
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; height: 260px;
+  background: linear-gradient(160deg, #29b6f6 0%, #4fc3f7 50%, #81d4fa 100%);
+  z-index: 0; pointer-events: none;
+}
+.cloud {
+  position: fixed; z-index: 0; pointer-events: none;
+  animation: floatCloud linear infinite;
+}
+.cloud1 { top: 18px; left: -20px; animation-duration: 22s; }
+.cloud2 { top: 55px; right: -40px; animation-duration: 28s; animation-direction: reverse; }
+.cloud3 { top: 10px; left: 38%; animation-duration: 35s; opacity: 0.6; }
+@keyframes floatCloud { 0%{transform:translateX(0)} 50%{transform:translateX(25px)} 100%{transform:translateX(0)} }
+@keyframes bobMascot { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes popIn { 0%{opacity:0;transform:scale(0.92) translateY(10px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-12px)} }
+@keyframes fadeIn { from{opacity:0}to{opacity:1} }
+@keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes spinStar { 0%,100%{transform:rotate(-10deg) scale(1)} 50%{transform:rotate(10deg) scale(1.2)} }
+
+/* HEADER */
+.header {
+  position: sticky; top: 0; z-index: 200;
+  padding: 14px 20px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-family: 'Jua'; font-size: 26px; color: white; text-shadow: 0 3px 0 rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px; }
+.logo-star { animation: spinStar 3s ease-in-out infinite; display: inline-block; }
+.header-right { display: flex; align-items: center; gap: 8px; }
+.star-badge { display: flex; align-items: center; gap: 4px; background: white; padding: 6px 13px; border-radius: 20px; font-size: 14px; font-weight: 800; color: #f59e0b; box-shadow: var(--shadow-soft); font-family: 'Jua'; }
+.attend-btn { border: none; padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--yellow); color: var(--text); box-shadow: 0 4px 0 rgba(0,0,0,0.12); font-family: 'Jua'; transition: transform 0.1s, box-shadow 0.1s; }
+.attend-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.12); }
+.attend-btn.checked { background: #e8f5e9; color: var(--green); }
+.settings-btn { background: white; border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-soft); font-size: 18px; transition: transform 0.2s; }
+.settings-btn:hover { transform: rotate(20deg); }
+
+/* MAIN */
+.main { padding: 0 16px 16px; position: relative; z-index: 1; }
+
+/* HERO */
+.hero-card { background: white; border-radius: var(--radius-xl); padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; border: 3px solid #e3f2fd; }
+.hero-card::after { content: ''; position: absolute; bottom: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: #e3f2fd; z-index: 0; }
+.hero-text { z-index: 1; }
+.hero-greet { font-family: 'Jua'; font-size: 20px; color: var(--sky-dark); }
+.hero-sub { font-size: 13px; color: var(--text-light); margin-top: 3px; }
+.hero-mascot { font-size: 56px; z-index: 1; animation: bobMascot 2s ease-in-out infinite; }
+
+/* BANNER */
+.attend-banner { border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 3px solid; }
+.attend-banner.needed { background: #fff8e1; border-color: #ffe082; }
+.attend-banner.done { background: #e8f5e9; border-color: #a5d6a7; }
+.b-title { font-family: 'Jua'; font-size: 15px; }
+.b-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+/* SECTION */
+.section-title { font-family: 'Jua'; font-size: 20px; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+
+/* SUBJECTS */
+.subjects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media(min-width:480px){ .subjects-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.subject-card { background: white; border-radius: var(--radius-xl); padding: 20px 14px; cursor: pointer; text-align: center; border: 3px solid var(--sc-border,#e0e0e0); box-shadow: 0 5px 0 var(--sc-border,#e0e0e0); transition: transform 0.12s, box-shadow 0.12s; position: relative; overflow: hidden; }
+.subject-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sc-border,#e0e0e0); }
+.subject-card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 var(--sc-border,#e0e0e0); }
+.subject-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: var(--sc-bg,#f5f5f5); z-index: 0; border-radius: var(--radius-xl) var(--radius-xl) 60% 60%; }
+.subject-icon { font-size: 42px; margin-bottom: 8px; position: relative; z-index: 1; display: block; }
+.subject-name { font-family: 'Jua'; font-size: 17px; position: relative; z-index: 1; }
+.subject-done { font-size: 11px; color: var(--text-light); margin-top: 3px; position: relative; z-index: 1; }
+.subject-star { color: #f59e0b; font-size: 12px; position: relative; z-index: 1; }
+.s-math    { --sc-bg:#e3f2fd; --sc-border:#90caf9; }
+.s-science { --sc-bg:#e8f5e9; --sc-border:#a5d6a7; }
+.s-social  { --sc-bg:#fff3e0; --sc-border:#ffcc80; }
+.s-english { --sc-bg:#fce4ec; --sc-border:#f48fb1; }
+.s-korean  { --sc-bg:#f3e5f5; --sc-border:#ce93d8; }
+.s-history { --sc-bg:#fff8e1; --sc-border:#ffe082; }
+
+/* BACK BTN */
+.back-btn { display: inline-flex; align-items: center; gap: 6px; background: white; border: 2px solid #e0e0e0; color: var(--text); cursor: pointer; font-size: 14px; padding: 8px 16px; border-radius: 20px; margin-bottom: 16px; font-family: 'Jua'; box-shadow: 0 3px 0 #e0e0e0; transition: transform 0.1s; outline: none; }
+.back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #e0e0e0; }
+
+/* INPUT BOX */
+.input-box { background: white; border-radius: var(--radius-xl); border: 3px solid #bbdefb; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-soft); }
+.input-label { font-family: 'Jua'; font-size: 15px; color: var(--sky-dark); margin-bottom: 10px; display: block; }
+.topic-input { width: 100%; background: #f5f9ff; border: 2px solid #bbdefb; border-radius: var(--radius-md); padding: 13px 16px; color: var(--text); font-size: 15px; outline: none; font-family: 'Nanum Gothic'; transition: border-color 0.2s; margin-bottom: 10px; }
+.topic-input:focus { border-color: var(--sky); }
+.topic-input::placeholder { color: #b0bec5; }
+.grade-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.grade-chip { background: #f5f5f5; border: 2px solid #e0e0e0; border-radius: 20px; padding: 5px 14px; font-size: 13px; font-family: 'Jua'; cursor: pointer; transition: all 0.15s; color: var(--text-light); }
+.grade-chip.active { background: #e3f2fd; border-color: var(--sky); color: var(--sky-dark); }
+.subject-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.subj-chip { background: white; border: 2px solid #e0e0e0; border-radius: var(--radius-md); padding: 7px 14px; font-size: 13px; font-family: 'Jua'; cursor: pointer; transition: all 0.15s; color: var(--text-light); }
+.subj-chip.active { border-color: var(--sc-border,#90caf9); background: var(--sc-bg,#e3f2fd); color: var(--text); }
+.gen-btn { width: 100%; padding: 14px; background: linear-gradient(135deg,#29b6f6,#0288d1); color: white; border: none; border-radius: var(--radius-md); font-family: 'Jua'; font-size: 17px; cursor: pointer; box-shadow: 0 5px 0 #0277bd; transition: transform 0.1s, box-shadow 0.1s; }
+.gen-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #0277bd; }
+.gen-btn:disabled { background: #b0bec5; box-shadow: 0 5px 0 #90a4ae; cursor: not-allowed; }
+
+/* LECTURE */
+.lecture-card { background: white; border-radius: var(--radius-xl); border: 3px solid #bbdefb; padding: 22px; box-shadow: var(--shadow-soft); animation: popIn 0.35s cubic-bezier(0.175,0.885,0.32,1.275); line-height: 1.85; }
+.lecture-card h2 { font-family: 'Jua'; font-size: 17px; color: var(--sky-dark); margin: 18px 0 8px; padding: 8px 14px; background: #e3f2fd; border-radius: 10px; }
+.lecture-card h2:first-child { margin-top: 0; }
+.lecture-card p, .lecture-card li { font-size: 14px; color: var(--text); margin-bottom: 8px; }
+.lecture-card li { margin-left: 18px; }
+.lecture-card strong { color: #e65100; font-weight: 800; }
+.action-row { display: flex; gap: 10px; margin-top: 14px; }
+.yt-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; background: #ff1744; color: white; border: none; padding: 12px; border-radius: var(--radius-md); font-family: 'Jua'; font-size: 14px; cursor: pointer; text-decoration: none; box-shadow: 0 4px 0 #c62828; transition: transform 0.1s, box-shadow 0.1s; }
+.yt-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c62828; }
+.quiz-start-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; background: linear-gradient(135deg,#7e57c2,#5e35b1); color: white; border: none; padding: 12px; border-radius: var(--radius-md); font-family: 'Jua'; font-size: 14px; cursor: pointer; box-shadow: 0 4px 0 #4527a0; transition: transform 0.1s, box-shadow 0.1s; }
+.quiz-start-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4527a0; }
+
+/* LOADING */
+.loading-wrap { background: white; border-radius: var(--radius-xl); border: 3px solid #bbdefb; padding: 40px 20px; text-align: center; box-shadow: var(--shadow-soft); }
+.loading-mascot { font-size: 60px; animation: bobMascot 1s ease-in-out infinite; margin-bottom: 12px; }
+.loading-text { font-family: 'Jua'; font-size: 17px; color: var(--sky-dark); margin-bottom: 16px; }
+.loading-dots { display: flex; gap: 8px; justify-content: center; }
+.loading-dots span { width: 12px; height: 12px; border-radius: 50%; animation: bounce 1.2s infinite; }
+.loading-dots span:nth-child(1) { background: #29b6f6; }
+.loading-dots span:nth-child(2) { background: #7e57c2; animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { background: #66bb6a; animation-delay: 0.4s; }
+
+/* QUIZ */
+.quiz-progress-bar { background: #e0e0e0; border-radius: 6px; height: 10px; margin-bottom: 16px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg,#29b6f6,#7e57c2); transition: width 0.4s ease; }
+.quiz-card { background: white; border-radius: var(--radius-xl); border: 3px solid #e0e0e0; padding: 20px; margin-bottom: 12px; animation: popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275); }
+.quiz-num { font-family: 'Jua'; font-size: 12px; color: white; background: var(--sky); display: inline-block; padding: 3px 12px; border-radius: 20px; margin-bottom: 10px; }
+.quiz-question { font-size: 15px; font-weight: 800; line-height: 1.6; margin-bottom: 14px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt { background: #f5f9ff; border: 2.5px solid #bbdefb; border-radius: var(--radius-md); padding: 12px 16px; cursor: pointer; font-size: 14px; text-align: left; font-family: 'Nanum Gothic'; color: var(--text); transition: all 0.12s; box-shadow: 0 3px 0 #bbdefb; }
+.quiz-opt:hover:not(.locked) { border-color: var(--sky); background: #e3f2fd; }
+.quiz-opt.selected { border-color: #7e57c2; background: #ede7f6; box-shadow: 0 3px 0 #b39ddb; }
+.quiz-opt.correct { border-color: #66bb6a; background: #e8f5e9; box-shadow: 0 3px 0 #a5d6a7; color: #2e7d32; font-weight: 800; }
+.quiz-opt.wrong { border-color: #ef5350; background: #ffebee; box-shadow: 0 3px 0 #ef9a9a; color: #c62828; }
+.explanation { margin-top: 10px; padding: 10px 14px; background: #fff8e1; border: 2px solid #ffe082; border-radius: 10px; font-size: 13px; color: #795548; display: none; line-height: 1.6; }
+.explanation.show { display: block; animation: popIn 0.3s ease; }
+.quiz-submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg,#66bb6a,#43a047); color: white; border: none; border-radius: var(--radius-lg); font-family: 'Jua'; font-size: 18px; cursor: pointer; box-shadow: 0 5px 0 #2e7d32; margin-top: 4px; transition: transform 0.1s, box-shadow 0.1s; }
+.quiz-submit-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2e7d32; }
+.quiz-submit-btn:disabled { background: #b0bec5; box-shadow: 0 5px 0 #90a4ae; cursor: not-allowed; }
+
+/* SCORE */
+.score-card { background: white; border-radius: var(--radius-xl); border: 3px solid #e0e0e0; padding: 32px 20px; text-align: center; animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: var(--shadow-soft); }
+.score-mascot { font-size: 80px; animation: bobMascot 1.5s ease-in-out infinite; display: block; margin-bottom: 8px; }
+.score-big { font-family: 'Jua'; font-size: 60px; background: linear-gradient(135deg,#29b6f6,#7e57c2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.score-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+.score-msg { font-family: 'Jua'; font-size: 22px; color: var(--text); margin-top: 12px; }
+.stars-row { display: flex; justify-content: center; gap: 4px; font-size: 32px; margin: 12px 0; }
+.retry-btn { display: inline-flex; align-items: center; gap: 6px; margin: 6px 4px 0; padding: 12px 24px; border: 3px solid #e0e0e0; border-radius: var(--radius-md); background: white; color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Jua'; box-shadow: 0 4px 0 #e0e0e0; transition: transform 0.1s, box-shadow 0.1s; }
+.retry-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #e0e0e0; }
+.retry-btn.primary { background: linear-gradient(135deg,#29b6f6,#0288d1); color: white; border-color: #0277bd; box-shadow: 0 4px 0 #0277bd; }
+
+/* ATTENDANCE */
+.attend-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.stat-card { background: white; border-radius: var(--radius-xl); border: 3px solid var(--sc,#bbdefb); padding: 16px 10px; text-align: center; box-shadow: 0 4px 0 var(--sc,#bbdefb); }
+.stat-num { font-family: 'Jua'; font-size: 30px; color: var(--text); }
+.stat-emoji { font-size: 22px; display: block; margin-bottom: 2px; }
+.stat-label { font-size: 11px; color: var(--text-light); margin-top: 2px; font-weight: 800; }
+.calendar-wrap { background: white; border-radius: var(--radius-xl); border: 3px solid #bbdefb; padding: 20px; box-shadow: var(--shadow-soft); }
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cal-title { font-family: 'Jua'; font-size: 18px; }
+.cal-nav-btn { background: #e3f2fd; border: 2px solid #bbdefb; border-radius: 12px; width: 34px; height: 34px; cursor: pointer; color: var(--sky-dark); display: flex; align-items: center; justify-content: center; font-size: 18px; font-family: 'Jua'; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day-label { text-align: center; font-size: 11px; font-weight: 800; padding: 4px 0; color: var(--text-light); }
+.cal-day { aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #bbb; font-weight: 700; }
+.cal-day.has-day { color: var(--text); }
+.cal-day.attended { background: linear-gradient(135deg,#29b6f6,#7e57c2); color: white; position: relative; }
+.cal-day.attended::after { content:'⭐'; position:absolute; top:-5px; right:-3px; font-size:9px; }
+.cal-day.today:not(.attended) { border: 2.5px solid var(--sky); color: var(--sky-dark); font-weight: 800; }
+.big-attend-btn { width: 100%; margin-top: 16px; padding: 18px; border: none; border-radius: var(--radius-xl); background: linear-gradient(135deg,#ffd600,#ff8f00); color: #5d4037; font-family: 'Jua'; font-size: 20px; cursor: pointer; box-shadow: 0 6px 0 #e65100; transition: transform 0.1s, box-shadow 0.1s; }
+.big-attend-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #e65100; }
+.big-attend-btn.checked { background: #e8f5e9; color: #2e7d32; box-shadow: 0 5px 0 #a5d6a7; border: 3px solid #a5d6a7; }
+
+/* PROGRESS */
+.progress-list { display: flex; flex-direction: column; gap: 12px; }
+.progress-item { background: white; border-radius: var(--radius-xl); border: 3px solid var(--sc-border,#e0e0e0); padding: 18px; box-shadow: 0 4px 0 var(--sc-border,#e0e0e0); }
+.prog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.prog-subject { font-family: 'Jua'; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.prog-count { font-size: 12px; color: var(--text-light); font-weight: 800; }
+.prog-bar { height: 12px; background: #f5f5f5; border-radius: 8px; overflow: hidden; border: 2px solid #e0e0e0; }
+.prog-bar-fill { height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+.prog-topics { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-chip { background: #f5f5f5; border: 2px solid #e0e0e0; border-radius: 20px; padding: 4px 10px; font-size: 11px; color: var(--text-light); font-weight: 800; }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: flex-end; justify-content: center; z-index: 500; padding: 20px; animation: fadeIn 0.2s ease; }
+.modal-overlay.hidden { display: none; }
+.modal { background: white; border-radius: 28px 28px 20px 20px; width: 100%; max-width: 460px; padding: 28px; animation: slideUp 0.3s cubic-bezier(0.175,0.885,0.32,1.275); }
+.modal-title { font-family: 'Jua'; font-size: 22px; margin-bottom: 20px; text-align: center; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-family: 'Jua'; font-size: 14px; color: var(--sky-dark); margin-bottom: 6px; display: block; }
+.form-input { width: 100%; background: #f5f9ff; border: 2.5px solid #bbdefb; border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 14px; outline: none; font-family: 'Nanum Gothic'; }
+.form-input:focus { border-color: var(--sky); }
+.form-hint { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-save { flex: 1; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg,#29b6f6,#0288d1); color: white; font-family: 'Jua'; font-size: 16px; cursor: pointer; box-shadow: 0 4px 0 #0277bd; }
+.modal-cancel { padding: 14px 20px; border: 2.5px solid #e0e0e0; border-radius: 14px; background: white; color: var(--text-light); font-family: 'Jua'; font-size: 16px; cursor: pointer; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: #333; color: white; padding: 12px 24px; border-radius: 30px; font-size: 14px; font-family: 'Jua'; z-index: 999; opacity: 0; pointer-events: none; transition: all 0.3s; white-space: nowrap; box-shadow: var(--shadow-soft); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: white; border-top: 3px solid #e3f2fd; display: flex; padding: 6px 0 env(safe-area-inset-bottom,6px); box-shadow: 0 -4px 20px rgba(0,0,0,0.08); }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; cursor: pointer; color: #b0bec5; font-family: 'Jua'; font-size: 10px; transition: color 0.15s, transform 0.15s; }
+.nav-item.active { color: var(--sky-dark); transform: translateY(-3px); }
+.nav-icon { font-size: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 14px; transition: background 0.15s; }
+.nav-item.active .nav-icon { background: #e3f2fd; }
+
+.empty-msg { text-align: center; padding: 40px 20px; color: var(--text-light); }
+.empty-icon { font-size: 64px; display: block; margin-bottom: 12px; animation: bobMascot 2s ease-in-out infinite; }
+.empty-title { font-family: 'Jua'; font-size: 17px; color: var(--text); margin-bottom: 6px; }
+.empty-sub { font-size: 13px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<svg class="cloud cloud1" width="120" height="55" viewBox="0 0 120 55">
+  <ellipse cx="60" cy="38" rx="55" ry="18" fill="white" opacity="0.9"/>
+  <ellipse cx="35" cy="32" rx="28" ry="20" fill="white" opacity="0.9"/>
+  <ellipse cx="80" cy="30" rx="22" ry="17" fill="white" opacity="0.9"/>
+</svg>
+<svg class="cloud cloud2" width="100" height="48" viewBox="0 0 100 48">
+  <ellipse cx="50" cy="34" rx="45" ry="16" fill="white" opacity="0.8"/>
+  <ellipse cx="28" cy="28" rx="22" ry="17" fill="white" opacity="0.8"/>
+  <ellipse cx="68" cy="27" rx="18" ry="14" fill="white" opacity="0.8"/>
+</svg>
+<svg class="cloud cloud3" width="80" height="40" viewBox="0 0 80 40">
+  <ellipse cx="40" cy="28" rx="36" ry="13" fill="white" opacity="0.7"/>
+  <ellipse cx="24" cy="24" rx="18" ry="14" fill="white" opacity="0.7"/>
+  <ellipse cx="56" cy="22" rx="14" ry="12" fill="white" opacity="0.7"/>
+</svg>
+
+<header class="header">
+  <div class="logo">📚 공부탑 <span class="logo-star">⭐</span></div>
+  <div class="header-right">
+    <div class="star-badge">⭐ <span id="starCount">0</span></div>
+    <button class="attend-btn" id="headerAttendBtn" onclick="quickAttend()">✅ 출석</button>
+    <button class="settings-btn" onclick="openSettings()">⚙️</button>
+  </div>
+</header>
+
+<main class="main" id="mainContent"></main>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="navigate('home')"><div class="nav-icon">🏠</div>홈</div>
+  <div class="nav-item" id="nav-lecture" onclick="navigate('lecture')"><div class="nav-icon">📖</div>강의</div>
+  <div class="nav-item" id="nav-quiz" onclick="navigate('quiz')"><div class="nav-icon">✏️</div>퀴즈</div>
+  <div class="nav-item" id="nav-attendance" onclick="navigate('attendance')"><div class="nav-icon">📅</div>출석</div>
+  <div class="nav-item" id="nav-progress" onclick="navigate('progress')"><div class="nav-icon">📊</div>진도</div>
+</nav>
+
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal">
+    <div class="modal-title">⚙️ 설정</div>
+    <div class="form-group">
+      <label class="form-label">🚂 Railway 서버 URL</label>
+      <input class="form-input" id="settingsRailwayUrl" placeholder="https://your-app.railway.app" type="url">
+      <div class="form-hint">Railway에 배포한 서버 주소를 입력해요. 없으면 로컬 저장만 사용해요!</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔑 Anthropic API 키</label>
+      <input class="form-input" id="settingsApiKey" placeholder="sk-ant-..." type="password">
+      <div class="form-hint">Railway에 ANTHROPIC_API_KEY 환경변수를 설정하면 여기 입력 안 해도 돼요!</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">👤 내 닉네임/학번</label>
+      <input class="form-input" id="settingsUserId" placeholder="예: 홍길동, student01">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeSettings()">취소</button>
+      <button class="modal-save" onclick="saveSettings()">저장하기 💾</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUBJECTS=[
+  {id:'math',name:'수학',icon:'🔢',cls:'s-math',color:'#42a5f5',barColor:'#1976d2'},
+  {id:'science',name:'과학',icon:'🔬',cls:'s-science',color:'#66bb6a',barColor:'#388e3c'},
+  {id:'social',name:'사회',icon:'🌍',cls:'s-social',color:'#ffa726',barColor:'#e65100'},
+  {id:'english',name:'영어',icon:'📝',cls:'s-english',color:'#f06292',barColor:'#c2185b'},
+  {id:'korean',name:'국어',icon:'📖',cls:'s-korean',color:'#9575cd',barColor:'#512da8'},
+  {id:'history',name:'역사',icon:'🏛️',cls:'s-history',color:'#ffd54f',barColor:'#f57f17'},
+];
+const GRADES=['전 연령','초등학생','중학생','고등학생'];
+const S={
+  view:'home',selectedSubject:null,
+  lectureContent:null,lectureLoading:false,
+  quizQuestions:[],quizAnswers:{},quizSubmitted:false,quizScore:null,
+  quizTopic:'',quizSubject:null,
+  calMonth:new Date().getMonth(),calYear:new Date().getFullYear(),
+  selectedGrade:0,
+};
+function ls(k,v){if(v===undefined){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}localStorage.setItem(k,JSON.stringify(v))}
+const getAttendance=()=>ls('attendance')||[];
+const getProgress=()=>ls('progress')||{};
+const getUserId=()=>ls('userId')||'user_'+Math.random().toString(36).slice(2,8);
+const getRailwayUrl=()=>ls('railwayUrl')||'';
+const getApiKey=()=>ls('apiKey')||'';
+const getStars=()=>ls('stars')||0;
+function today(){return new Date().toISOString().split('T')[0];}
+function calcStreak(){const att=getAttendance().sort();if(!att.length)return 0;let s=0,d=new Date();while(true){if(att.includes(d.toISOString().split('T')[0])){s++;d.setDate(d.getDate()-1);}else break;}return s;}
+function addStars(n){ls('stars',getStars()+n);}
+function showToast(msg,dur=2500){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
+function markdownToHtml(md){
+  return md
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .replace(/^### (.+)$/gm,'<h3 style="font-family:Jua;font-size:15px;margin:12px 0 6px;color:#0288d1">$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^\d+\. (.+)$/gm,'<li>$1</li>')
+    .replace(/^- (.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g,m=>`<ul style="margin:8px 0 8px 12px">${m}</ul>`)
+    .replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');
+}
+
+function navigate(view){S.view=view;document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.getElementById('nav-'+view)?.classList.add('active');render();window.scrollTo(0,0);}
+
+function render(){
+  const el=document.getElementById('mainContent');
+  updateHeader();
+  const views={home:renderHome,lecture:renderLecture,quiz:renderQuiz,attendance:renderAttendance,progress:renderProgress};
+  el.innerHTML=(views[S.view]||renderHome)();
+}
+
+function updateHeader(){
+  document.getElementById('starCount').textContent=getStars();
+  const att=getAttendance(),btn=document.getElementById('headerAttendBtn');
+  if(att.includes(today())){btn.textContent='✅ 출석완료';btn.classList.add('checked');}
+  else{btn.textContent='✅ 출석';btn.classList.remove('checked');}
+}
+
+function renderHome(){
+  const progress=getProgress(),att=getAttendance(),todayChecked=att.includes(today()),streak=calcStreak();
+  const cards=SUBJECTS.map(s=>{
+    const done=(progress[s.id]||[]).length;
+    const stars=Math.min(Math.floor(done/2),3);
+    return `<div class="subject-card ${s.cls}" onclick="selectSubject('${s.id}')">
+      <span class="subject-icon">${s.icon}</span>
+      <div class="subject-name">${s.name}</div>
+      <div class="subject-done">${done>0?`${done}번 학습`:'시작해보자!'}</div>
+      <div class="subject-star">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    </div>`;
+  }).join('');
+  return `
+    <div style="height:16px"></div>
+    <div class="hero-card">
+      <div class="hero-text">
+        <div class="hero-greet">안녕! 오늘도 열공하자 🎉</div>
+        <div class="hero-sub">🔥 ${streak}일 연속 출석 중이에요!</div>
+      </div>
+      <div class="hero-mascot">🦉</div>
+    </div>
+    ${!todayChecked
+      ?`<div class="attend-banner needed"><div><div class="b-title">📅 오늘 아직 출석 안 했어요!</div><div class="b-sub">출석하고 별을 받아봐요 ⭐</div></div><button class="attend-btn" onclick="quickAttend()">출석하기</button></div>`
+      :`<div class="attend-banner done"><div><div class="b-title">✅ 오늘 출석 완료!</div><div class="b-sub">🔥 ${streak}일 연속이에요! 멋져요!</div></div><span style="font-size:36px">🎊</span></div>`
+    }
+    <div class="section-title">📚 과목 선택</div>
+    <div class="subjects-grid">${cards}</div>
+  `;
+}
+
+function selectSubject(id){S.selectedSubject=id;S.lectureContent=null;S.lectureLoading=false;navigate('lecture');}
+
+function renderLecture(){
+  const sub=SUBJECTS.find(s=>s.id===S.selectedSubject)||SUBJECTS[0];
+  const subChips=SUBJECTS.map(s=>`<div class="subj-chip ${s.cls} ${s.id===S.selectedSubject?'active':''}" onclick="S.selectedSubject='${s.id}';render()">${s.icon} ${s.name}</div>`).join('');
+  const gradeChips=GRADES.map((g,i)=>`<div class="grade-chip ${S.selectedGrade===i?'active':''}" onclick="S.selectedGrade=${i};render()">${g}</div>`).join('');
+  let body='';
+  if(S.lectureLoading)body=`<div class="loading-wrap"><div class="loading-mascot">🦉</div><div class="loading-text">AI 선생님이 강의 만드는 중...</div><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  else if(S.lectureContent){
+    const ytQ=encodeURIComponent(`${sub.name} ${S.quizTopic} 강의`);
+    body=`<div class="lecture-card">${markdownToHtml(S.lectureContent)}</div>
+    <div class="action-row" style="margin-top:14px">
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=${ytQ}" target="_blank">▶ 유튜브 강의</a>
+      <button class="quiz-start-btn" onclick="startQuizFromLecture()">✏️ 퀴즈 풀기!</button>
+    </div>`;
+  } else body=`<div class="empty-msg"><span class="empty-icon">💡</span><div class="empty-title">어떤 걸 배우고 싶어요?</div><div class="empty-sub">주제를 입력하고 강의 생성을 눌러보세요!</div></div>`;
+  return `<div style="height:16px"></div><button class="back-btn" onclick="navigate('home')">← 홈으로</button>
+  <div class="input-box">
+    <label class="input-label">📖 어떤 과목?</label>
+    <div class="subject-selector">${subChips}</div>
+    <label class="input-label">🎓 학년 선택</label>
+    <div class="grade-chips">${gradeChips}</div>
+    <label class="input-label">✏️ 배울 주제를 입력해요!</label>
+    <input class="topic-input" id="topicInput" placeholder="예) 피타고라스 정리, 광합성, 관계대명사..." value="${S.quizTopic||''}" onkeydown="if(event.key==='Enter')generateLecture()">
+    <button class="gen-btn" onclick="generateLecture()">✨ AI 강의 만들기!</button>
+  </div>${body}`;
+}
+
+async function generateLecture(){
+  const topic=document.getElementById('topicInput')?.value?.trim();
+  if(!topic){showToast('⚠️ 주제를 입력해주세요!');return;}
+  const sub=SUBJECTS.find(s=>s.id===S.selectedSubject)||SUBJECTS[0];
+  S.quizTopic=topic;S.lectureLoading=true;S.lectureContent=null;render();
+  try{
+    const ru=getRailwayUrl();
+    if(ru){const r=await fetch(ru+'/api/generate-lecture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:sub.name,topic,grade:GRADES[S.selectedGrade]})});const d=await r.json();if(d.error)throw new Error(d.error);S.lectureContent=d.content;}
+    else{
+      const ak=getApiKey();if(!ak){openSettings();S.lectureLoading=false;render();return;}
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':ak,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,messages:[{role:'user',content:`과목: ${sub.name}, 주제: "${topic}", 대상: ${GRADES[S.selectedGrade]}\n아래 형식으로 강의를 작성:\n## 📌 핵심 개념\n## 💡 자세한 설명\n## 🔑 핵심 포인트 3가지\n1.\n2.\n3.\n## 📝 기억 팁\n쉽고 친근하게!`}]})});
+      const d=await r.json();if(d.error)throw new Error(d.error.message);S.lectureContent=d.content[0].text;
+    }
+    saveProgress(S.selectedSubject||'math',topic,null);addStars(2);showToast('⭐⭐ 강의 완료! 별 2개 획득!');
+    S.lectureLoading=false;render();
+  }catch(e){S.lectureLoading=false;S.lectureContent=null;render();showToast('❌ 오류: '+e.message);}
+}
+
+function startQuizFromLecture(){S.quizSubject=S.selectedSubject;S.quizQuestions=[];S.quizAnswers={};S.quizSubmitted=false;S.quizScore=null;navigate('quiz');setTimeout(()=>generateQuiz(),100);}
+
+function renderQuiz(){
+  const sub=SUBJECTS.find(s=>s.id===(S.quizSubject||S.selectedSubject))||SUBJECTS[0];
+  const subChips=SUBJECTS.map(s=>`<div class="subj-chip ${s.cls} ${s.id===(S.quizSubject||'math')?'active':''}" onclick="S.quizSubject='${s.id}';render()">${s.icon} ${s.name}</div>`).join('');
+  if(S.quizScore!==null&&S.quizSubmitted){
+    const total=S.quizQuestions.length,pct=Math.round(S.quizScore/total*100);
+    const stars=pct>=80?3:pct>=60?2:1;
+    const emojis=['😅','😊','🎉'],msgs=['더 열심히 해봐요!','잘했어요!','최고예요! 완벽!'];
+    return `<div style="height:16px"></div><button class="back-btn" onclick="navigate('home')">← 홈으로</button>
+    <div class="score-card"><span class="score-mascot">${emojis[stars-1]}</span><div class="score-big">${S.quizScore}/${total}</div><div class="score-label">맞은 개수</div><div class="stars-row">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="score-msg">${msgs[stars-1]}</div><div style="margin-top:16px"><button class="retry-btn primary" onclick="resetQuiz()">🔄 다시 풀기</button><button class="retry-btn" onclick="navigate('home')">🏠 홈으로</button></div></div>
+    <div style="margin-top:16px">${S.quizQuestions.map((q,i)=>renderQuizCard(q,i,true)).join('')}</div>`;
+  }
+  if(!S.quizQuestions.length)return `<div style="height:16px"></div><button class="back-btn" onclick="navigate('home')">← 홈으로</button>
+  <div class="input-box">
+    <label class="input-label">📚 어떤 과목?</label><div class="subject-selector">${subChips}</div>
+    <label class="input-label">✏️ 어떤 문제 풀고 싶어요?</label>
+    <input class="topic-input" id="quizTopicInput" placeholder="예) 분수의 나눗셈, 세포분열..." value="${S.quizTopic||''}" onkeydown="if(event.key==='Enter')generateQuiz()">
+    <button class="gen-btn" onclick="generateQuiz()">🎯 문제 만들기!</button>
+  </div>
+  <div class="empty-msg"><span class="empty-icon">✏️</span><div class="empty-title">퀴즈로 실력을 확인해봐요!</div><div class="empty-sub">문제를 만들어 도전해보세요 😊</div></div>`;
+  const answered=S.quizQuestions.filter((_,i)=>S.quizAnswers[i]!==undefined).length;
+  return `<div style="height:16px"></div><button class="back-btn" onclick="navigate('home')">← 홈으로</button>
+  <div style="background:white;border-radius:20px;border:3px solid #bbdefb;padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow-soft)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-family:Jua;font-size:15px">${sub.icon} ${sub.name} — ${S.quizTopic}</div><div style="font-family:Jua;font-size:13px;color:#0288d1">${answered}/${S.quizQuestions.length} 완료</div></div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${answered/S.quizQuestions.length*100}%"></div></div>
+  </div>
+  ${S.quizQuestions.map((q,i)=>renderQuizCard(q,i,false)).join('')}
+  <button class="quiz-submit-btn" ${answered===S.quizQuestions.length?'':'disabled'} onclick="submitQuiz()">🎯 채점하기!</button>`;
+}
+
+function renderQuizCard(q,i,showResult){
+  return `<div class="quiz-card"><div class="quiz-num">문제 ${i+1}</div><div class="quiz-question">${q.question}</div><div class="quiz-options">
+  ${q.options.map((opt,oi)=>{let cls='quiz-opt';if(showResult||S.quizSubmitted){cls+=' locked';if(oi===q.answer)cls+=' correct';else if(S.quizAnswers[i]===oi&&oi!==q.answer)cls+=' wrong';}else if(S.quizAnswers[i]===oi)cls+=' selected';return`<button class="${cls}" onclick="selectAnswer(${i},${oi})">${opt}</button>`;}).join('')}
+  </div><div class="explanation ${(showResult||S.quizSubmitted)?'show':''}">💡 ${q.explanation}</div></div>`;
+}
+function selectAnswer(qi,oi){if(S.quizSubmitted)return;S.quizAnswers[qi]=oi;render();}
+function submitQuiz(){let score=0;S.quizQuestions.forEach((q,i)=>{if(S.quizAnswers[i]===q.answer)score++;});S.quizScore=score;S.quizSubmitted=true;const stars=score>=4?3:score>=3?2:1;addStars(stars*3);showToast(`🎉 ${score}개 정답! ⭐${stars*3}개 획득!`);saveProgress(S.quizSubject||'math',S.quizTopic,score);render();}
+function resetQuiz(){S.quizQuestions=[];S.quizAnswers={};S.quizSubmitted=false;S.quizScore=null;render();}
+
+async function generateQuiz(){
+  const topic=document.getElementById('quizTopicInput')?.value?.trim()||S.quizTopic;
+  const subjectId=S.quizSubject||'math';const sub=SUBJECTS.find(s=>s.id===subjectId);
+  if(!topic){showToast('⚠️ 주제를 입력해주세요!');return;}
+  S.quizTopic=topic;S.quizSubject=subjectId;S.quizAnswers={};S.quizSubmitted=false;S.quizScore=null;
+  document.getElementById('mainContent').innerHTML=`<div style="height:16px"></div><button class="back-btn" onclick="navigate('home')">← 홈으로</button><div class="loading-wrap"><div class="loading-mascot">🦉</div><div class="loading-text">문제 만드는 중이에요...</div><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  try{
+    const ru=getRailwayUrl();
+    if(ru){const r=await fetch(ru+'/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:sub.name,topic})});const d=await r.json();if(d.error)throw new Error(d.error);S.quizQuestions=d.questions;}
+    else{const ak=getApiKey();if(!ak){openSettings();render();return;}const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':ak,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:`과목: ${sub.name}, 주제: "${topic}" 객관식 5개. JSON만:\n[{"question":"...","options":["①...","②...","③...","④..."],"answer":0,"explanation":"..."}]`}]})});const d=await r.json();if(d.error)throw new Error(d.error.message);S.quizQuestions=JSON.parse(d.content[0].text.replace(/```json|```/g,'').trim());}
+    render();
+  }catch(e){S.quizQuestions=[];render();showToast('❌ 오류: '+e.message);}
+}
+
+function renderAttendance(){
+  const att=getAttendance(),streak=calcStreak(),todayChecked=att.includes(today());
+  const {calYear:year,calMonth:month}=S;
+  const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate();
+  const monthName=new Date(year,month).toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
+  const todayStr=today();
+  const dayLabels=['일','월','화','수','목','금','토'].map(d=>`<div class="cal-day-label">${d}</div>`).join('');
+  let cells=Array(firstDay).fill(`<div class="cal-day"></div>`);
+  for(let d=1;d<=daysInMonth;d++){const ds=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;cells.push(`<div class="cal-day has-day ${att.includes(ds)?'attended':''} ${ds===todayStr&&!att.includes(ds)?'today':''}">${d}</div>`);}
+  return `<div style="height:16px"></div><div class="section-title">📅 출석 현황</div>
+  <div class="attend-stats">
+    <div class="stat-card" style="--sc:#ffcc80"><span class="stat-emoji">🔥</span><div class="stat-num">${streak}</div><div class="stat-label">연속 출석</div></div>
+    <div class="stat-card" style="--sc:#a5d6a7"><span class="stat-emoji">📅</span><div class="stat-num">${att.length}</div><div class="stat-label">총 출석일</div></div>
+    <div class="stat-card" style="--sc:#90caf9"><span class="stat-emoji">⭐</span><div class="stat-num">${getStars()}</div><div class="stat-label">내 별 수</div></div>
+  </div>
+  <div class="calendar-wrap">
+    <div class="cal-header">
+      <button class="cal-nav-btn" onclick="S.calMonth--;if(S.calMonth<0){S.calMonth=11;S.calYear--;}render()">‹</button>
+      <div class="cal-title">${monthName}</div>
+      <button class="cal-nav-btn" onclick="S.calMonth++;if(S.calMonth>11){S.calMonth=0;S.calYear++;}render()">›</button>
+    </div>
+    <div class="cal-grid">${dayLabels}${cells.join('')}</div>
+  </div>
+  <button class="big-attend-btn ${todayChecked?'checked':''}" onclick="quickAttend()">${todayChecked?'✅ 오늘 출석 완료! 잘했어요!':'📅 오늘 출석 체크하기! ⭐ 받기'}</button>`;
+}
+
+function renderProgress(){
+  const progress=getProgress();
+  const subjects=SUBJECTS.filter(s=>(progress[s.id]||[]).length>0);
+  if(!subjects.length)return `<div style="height:16px"></div><div class="section-title">📊 나의 학습 진도</div><div class="empty-msg"><span class="empty-icon">📊</span><div class="empty-title">아직 학습한 게 없어요!</div><div class="empty-sub">강의나 퀴즈를 풀면 여기에 기록돼요 😊</div></div>`;
+  return `<div style="height:16px"></div><div class="section-title">📊 나의 학습 진도</div><div class="progress-list">${subjects.map(s=>{
+    const records=progress[s.id]||[];const quizzes=records.filter(r=>r.score!==null);
+    const avg=quizzes.length?Math.round(quizzes.reduce((a,r)=>a+r.score/5*100,0)/quizzes.length):null;
+    const topics=[...new Set(records.map(r=>r.topic))].slice(-5);
+    return `<div class="progress-item ${s.cls}"><div class="prog-header"><div class="prog-subject">${s.icon} ${s.name}</div><div class="prog-count">${records.length}회 ${avg!==null?`| 평균 ${avg}%`:''}</div></div><div class="prog-bar"><div class="prog-bar-fill" style="width:${Math.min(records.length*8,100)}%;background:${s.barColor}"></div></div><div class="prog-topics">${topics.map(t=>`<span class="topic-chip">${t}</span>`).join('')}</div></div>`;
+  }).join('')}</div>`;
+}
+
+async function quickAttend(){
+  const att=getAttendance(),t=today();
+  if(att.includes(t)){showToast('✅ 오늘은 이미 출석했어요!');return;}
+  att.push(t);ls('attendance',att);addStars(1);showToast('🎉 출석 완료! ⭐별 1개 받았어요!');render();
+  const ru=getRailwayUrl();if(ru){try{await fetch(ru+'/api/attendance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getUserId()})});}catch{}}
+}
+async function saveProgress(subjectId,topic,score){
+  const p=getProgress();if(!p[subjectId])p[subjectId]=[];p[subjectId].push({topic,score,date:new Date().toISOString()});ls('progress',p);
+  const ru=getRailwayUrl();if(ru){try{await fetch(ru+'/api/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getUserId(),subject:subjectId,topic,score})});}catch{}}
+}
+function openSettings(){document.getElementById('settingsRailwayUrl').value=getRailwayUrl()||'';document.getElementById('settingsApiKey').value=getApiKey()||'';document.getElementById('settingsUserId').value=getUserId()||'';document.getElementById('settingsModal').classList.remove('hidden');}
+function closeSettings(){document.getElementById('settingsModal').classList.add('hidden');}
+function saveSettings(){const url=document.getElementById('settingsRailwayUrl').value.trim();const key=document.getElementById('settingsApiKey').value.trim();const uid=document.getElementById('settingsUserId').value.trim();if(url)ls('railwayUrl',url.replace(/\/$/,''));if(key)ls('apiKey',key);if(uid)ls('userId',uid);closeSettings();showToast('💾 저장됐어요!');}
+document.getElementById('settingsModal').addEventListener('click',function(e){if(e.target===this)closeSettings();});
+if(!ls('userId'))ls('userId','user_'+Math.random().toString(36).slice(2,8));
+async function syncFromRailway(){const url=getRailwayUrl();if(!url)return;try{const r=await fetch(url+'/api/user/'+getUserId());const d=await r.json();if(d.attendance?.length){const m=[...new Set([...getAttendance(),...d.attendance])];ls('attendance',m);}if(d.progress){const p=getProgress();Object.keys(d.progress).forEach(k=>{if(!p[k])p[k]=d.progress[k]});ls('progress',p);}render();}catch{}}
+render();syncFromRailway();
+</script>
+</body>
+</html>
